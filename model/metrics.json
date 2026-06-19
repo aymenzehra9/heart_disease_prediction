@@ -1,0 +1,47 @@
+{
+  "dataset_rows": 700,
+  "features": [
+    "age",
+    "blood_pressure",
+    "cholesterol"
+  ],
+  "target": "heart_disease",
+  "metrics": [
+    {
+      "name": "Logistic Regression",
+      "accuracy": 0.9286,
+      "precision": 0.9302,
+      "recall": 0.9917,
+      "f1_score": 0.96,
+      "training_time": 0.0174,
+      "confusion_matrix": [
+        [
+          10,
+          9
+        ],
+        [
+          1,
+          120
+        ]
+      ]
+    },
+    {
+      "name": "Support Vector Machine",
+      "accuracy": 0.9143,
+      "precision": 0.9098,
+      "recall": 1.0,
+      "f1_score": 0.9528,
+      "training_time": 0.0143,
+      "confusion_matrix": [
+        [
+          7,
+          12
+        ],
+        [
+          0,
+          121
+        ]
+      ]
+    }
+  ]
+}

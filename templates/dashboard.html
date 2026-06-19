@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Prediction | Dashboard{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Model Comparison</p>
+      <h1>Evaluation Dashboard</h1>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="metric-grid">
+      {% for row in metrics.metrics %}
+        <article class="metric-card">
+          <p class="eyebrow">{{ row.name }}</p>
+          <h2>{{ "%.1f"|format(row.accuracy * 100) }}%</h2>
+          <span>Accuracy</span>
+        </article>
+      {% endfor %}
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">Performance Table</p>
+        <h2>Evaluation Metrics</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Accuracy</th>
+              <th>Precision</th>
+              <th>Recall</th>
+              <th>F1 Score</th>
+              <th>Training Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in metrics.metrics %}
+              <tr>
+                <td>{{ row.name }}</td>
+                <td>{{ "%.1f"|format(row.accuracy * 100) }}%</td>
+                <td>{{ "%.1f"|format(row.precision * 100) }}%</td>
+                <td>{{ "%.1f"|format(row.recall * 100) }}%</td>
+                <td>{{ "%.1f"|format(row.f1_score * 100) }}%</td>
+                <td>{{ "%.4f"|format(row.training_time) }}s</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="charts">
+      <img src="{{ url_for('static', filename='metrics_comparison.png') }}" alt="Model metrics bar chart">
+      <img src="{{ url_for('static', filename='confusion_matrices.png') }}" alt="Confusion matrix heatmaps">
+    </section>
+  </main>
+{% endblock %}

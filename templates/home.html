@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Prediction | Home{% endblock %}
+
+{% block content %}
+  <header class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Machine Learning Flask Project</p>
+      <h1>Heart Disease Prediction System</h1>
+      <p class="lead">A professional Flask web application that predicts heart disease risk and compares Logistic Regression with Support Vector Machine performance.</p>
+      <div class="hero-actions">
+        <a class="button-link" href="{{ url_for('predict') }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 12 5 5L20 7"></path>
+          </svg>
+          Start Prediction
+        </a>
+        <a class="button-link secondary" href="{{ url_for('dashboard') }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19V5"></path>
+            <path d="M4 19h16"></path>
+            <path d="M8 16v-5"></path>
+            <path d="M12 16V8"></path>
+            <path d="M16 16v-3"></path>
+          </svg>
+          View Metrics
+        </a>
+      </div>
+    </div>
+    <div class="hero-panel">
+      <div class="vital-row">
+        <span>Dataset Records</span>
+        <strong>{{ metrics.dataset_rows }}</strong>
+      </div>
+      <div class="vital-row">
+        <span>Features</span>
+        <strong>{{ metrics.features|length }}</strong>
+      </div>
+      <div class="vital-row">
+        <span>Models</span>
+        <strong>{{ metrics.metrics|length }}</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="feature-grid">
+      <article class="feature-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-4.4-7-11a7 7 0 0 1 14 0c0 6.6-7 11-7 11Z"></path>
+          <circle cx="12" cy="10" r="2"></circle>
+        </svg>
+        <h2>Patient Risk Input</h2>
+        <p>Enter age, blood pressure, and cholesterol values through a focused medical input form.</p>
+      </article>
+      <article class="feature-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 13h4l2-7 4 14 2-7h4"></path>
+        </svg>
+        <h2>ML Classification</h2>
+        <p>Compare predictions from Logistic Regression and SVM trained on the same dataset.</p>
+      </article>
+      <article class="feature-card">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19V5"></path>
+          <path d="M4 19h16"></path>
+          <path d="M8 16v-5"></path>
+          <path d="M12 16V8"></path>
+          <path d="M16 16v-3"></path>
+        </svg>
+        <h2>Evaluation Dashboard</h2>
+        <p>Review accuracy, precision, recall, F1 score, training time, and confusion matrices.</p>
+      </article>
+    </section>
+  </main>
+{% endblock %}

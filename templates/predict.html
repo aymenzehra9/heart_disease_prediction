@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Prediction | Predict{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Patient Input</p>
+      <h1>Predict Disease Risk</h1>
+    </div>
+    <div class="dataset-pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v18"></path>
+        <path d="M5 8h14"></path>
+        <path d="M5 16h14"></path>
+        <path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"></path>
+      </svg>
+      {{ metrics.dataset_rows }} records
+    </div>
+  </header>
+
+  <main class="page-shell two-column">
+    <section class="panel prediction-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Prediction Form</p>
+        <h2>Enter Patient Details</h2>
+      </div>
+
+      <form method="post" class="form-grid">
+        <label>
+          Age
+          <input type="number" name="age" min="1" max="120" value="{{ result.age if result else 52 }}" required>
+        </label>
+
+        <label>
+          Blood Pressure
+          <input type="number" name="blood_pressure" min="60" max="240" value="{{ result.blood_pressure if result else 130 }}" required>
+        </label>
+
+        <label>
+          Cholesterol
+          <input type="number" name="cholesterol" min="80" max="450" value="{{ result.cholesterol if result else 220 }}" required>
+        </label>
+
+        <label>
+          Model
+          <select name="model">
+            <option value="logistic" {% if selected_model == "logistic" %}selected{% endif %}>Logistic Regression</option>
+            <option value="svm" {% if selected_model == "svm" %}selected{% endif %}>Support Vector Machine</option>
+          </select>
+        </label>
+
+        <button type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m5 12 5 5L20 7"></path>
+          </svg>
+          Predict Risk
+        </button>
+      </form>
+    </section>
+
+    <aside class="panel result-panel">
+      <div class="section-heading">
+        <p class="eyebrow">Prediction Result</p>
+        <h2>Clinical Output</h2>
+      </div>
+
+      {% if result %}
+        <div class="result {{ 'danger' if result.risk else 'safe' }}">
+          <p class="eyebrow">{{ result.model_name }}</p>
+          <h3>
+            {% if result.risk %}
+              Heart Disease Risk Detected
+            {% else %}
+              No Heart Disease Risk
+            {% endif %}
+          </h3>
+          {% if result.probability is not none %}
+            <p>Risk probability: {{ "%.1f"|format(result.probability * 100) }}%</p>
+          {% else %}
+            <p>SVM classification completed.</p>
+          {% endif %}
+        </div>
+        <dl class="input-summary">
+          <div><dt>Age</dt><dd>{{ result.age }}</dd></div>
+          <div><dt>Blood Pressure</dt><dd>{{ result.blood_pressure }}</dd></div>
+          <div><dt>Cholesterol</dt><dd>{{ result.cholesterol }}</dd></div>
+        </dl>
+      {% else %}
+        <div class="empty-state">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 13h4l2-7 4 14 2-7h4"></path>
+          </svg>
+          <h3>Waiting for input</h3>
+          <p>Submit the form to view the predicted heart disease risk.</p>
+        </div>
+      {% endif %}
+    </aside>
+  </main>
+{% endblock %}

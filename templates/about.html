@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Heart Disease Prediction | About{% endblock %}
+
+{% block content %}
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Project Documentation</p>
+      <h1>About This Project</h1>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="panel prose">
+      <h2>Objective</h2>
+      <p>This Flask application predicts whether a patient may be at risk of heart disease using age, blood pressure, and cholesterol values.</p>
+
+      <h2>Machine Learning Workflow</h2>
+      <div class="timeline">
+        <div><strong>1</strong><span>Load and clean the dataset</span></div>
+        <div><strong>2</strong><span>Scale features for model training</span></div>
+        <div><strong>3</strong><span>Train Logistic Regression and SVM</span></div>
+        <div><strong>4</strong><span>Evaluate accuracy, precision, recall, F1 score, confusion matrix, and training time</span></div>
+      </div>
+
+      <h2>Report Sections</h2>
+      <div class="report-grid">
+        <span>Introduction</span>
+        <span>Problem Statement</span>
+        <span>Dataset Description</span>
+        <span>Data Preprocessing</span>
+        <span>Feature Engineering</span>
+        <span>Algorithms Used</span>
+        <span>Model Training</span>
+        <span>Evaluation Metrics</span>
+        <span>Comparison Analysis</span>
+        <span>Conclusion</span>
+      </div>
+    </section>
+  </main>
+{% endblock %}
